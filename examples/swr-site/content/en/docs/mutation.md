@@ -119,7 +119,7 @@ Most probably, you need some data to update the cache. The data is resolved or
 returned from the promise or async function you passed to `mutate`.
 
 The function passed to `mutate` will return an updated document which is used to
-update the corresponding cache value. If there is an error thown while executing
+update the corresponding cache value. If there is an error thrown while executing
 the function, the error will be thrown so it can be handled appropriately.
 
 ```jsx
