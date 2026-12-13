@@ -92,6 +92,17 @@ const nextConfig = withNextra({
       permanent: true
     },
     {
+      source: '/docs/guide/built-ins',
+      destination: '/docs/built-ins',
+      permanent: true
+    },
+    {
+      source:
+        '/docs/guide/built-ins/:slug(callout|cards|filetree|steps|table|tabs)',
+      destination: '/docs/built-ins/:slug',
+      permanent: true
+    },
+    {
       source: '/docs/docs-theme/api/use-config',
       destination: '/docs/docs-theme/api',
       permanent: true
