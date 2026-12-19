@@ -120,7 +120,12 @@ const nextConfig = withNextra({
       source: '/docs/advanced/playground',
       destination: '/docs/built-ins/playground',
       permanent: true
-    }
+    },
+    {
+      source: '/docs/guide/built-ins/callout',
+      destination: '/docs/built-ins/callout',
+      permanent: true
+    } 
   ],
   webpack(config) {
     // rule.exclude doesn't work starting from Next.js 15
