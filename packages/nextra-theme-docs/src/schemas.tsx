@@ -3,7 +3,7 @@ import { Search } from 'nextra/components'
 import { element, reactNode } from 'nextra/schemas'
 import { Fragment } from 'react'
 import { z } from 'zod'
-import { LastUpdated } from './components'
+import { LastUpdated } from './components/last-updated'
 
 const attributeSchema = z
   .custom<
