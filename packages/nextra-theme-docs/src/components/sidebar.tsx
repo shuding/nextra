@@ -296,6 +296,9 @@ const Menu = forwardRef<HTMLUListElement, MenuProps>(
 )
 Menu.displayName = 'Menu'
 
+// React 18 passes the HTML attribute through, React 19 treats it as boolean.
+const closedMobileNavProps: Record<string, string> = { inert: 'inert' }
+
 export const MobileNav: FC = () => {
   const { directories } = useConfig().normalizePagesResult
   const toc = useTOC()
@@ -332,6 +335,7 @@ export const MobileNav: FC = () => {
 
   return (
     <aside
+      {...(!menu && closedMobileNavProps)}
       className={cn(
         'nextra-mobile-nav', // targeted from userspace
         'x:flex x:flex-col',
