@@ -301,6 +301,7 @@ export const MobileNav: FC = () => {
   const toc = useTOC()
 
   const menu = useMenu()
+  const [hasOpened, setHasOpened] = useState(false)
   const pathname = usePathname()
   const hash = useHash()
 
@@ -313,10 +314,13 @@ export const MobileNav: FC = () => {
   const sidebarRef = useRef<HTMLUListElement>(null!)
 
   useEffect(() => {
+    if (!menu) return
+    setHasOpened(true)
+
     const sidebar = sidebarRef.current
     const activeLink = sidebar.querySelector('li.active')
 
-    if (activeLink && menu) {
+    if (activeLink) {
       scrollIntoView(activeLink, {
         block: 'center',
         inline: 'center',
@@ -351,8 +355,8 @@ export const MobileNav: FC = () => {
       <Menu
         ref={sidebarRef}
         className={classes.wrapper}
-        // The mobile dropdown menu, shows all the directories.
-        directories={directories}
+        // Keep the tree mounted after the first open to preserve folder state.
+        directories={menu || hasOpened ? directories : []}
         // Always show the anchor links on mobile (`md`).
         anchors={anchors}
         level={0}
